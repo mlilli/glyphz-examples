@@ -1,0 +1,46 @@
+:root {
+	color-scheme: dark;
+	font-family: system-ui, sans-serif;
+	background: #05070d;
+	color: #e8ecf4;
+}
+
+main {
+	max-width: 60rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+}
+
+/* Reserve the scene's box before it loads, so nothing on the page moves when it appears. */
+.stage {
+	aspect-ratio: 2.4;
+	background: #0b1020;
+}
+
+.stage canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+button {
+	margin-top: 1rem;
+	padding: 0.5rem 1rem;
+	font: inherit;
+}
+
+.stage--card {
+	aspect-ratio: 2;
+}
+
+.stage--card canvas {
+	object-fit: contain;
+}
+
+fieldset {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	margin-top: 1rem;
+}

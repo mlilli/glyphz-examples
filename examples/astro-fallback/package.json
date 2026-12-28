@@ -1,0 +1,25 @@
+{
+  "name": "@glyphz-examples/astro-fallback",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A GlyphZ scene behind an Astro page's hero, over a still image that shows first and stays if the scene cannot run.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@glyphz-examples/scenes": "workspace:*",
+    "@glyphz/browser": "0.1.3",
+    "@glyphz/core": "0.3.0",
+    "@glyphz/schema": "0.2.0",
+    "@glyphz/worker": "0.1.2",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

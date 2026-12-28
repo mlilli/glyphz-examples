@@ -1,0 +1,90 @@
+---
+import still from '@glyphz-examples/scenes/stills/night-ridge.png';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>GlyphZ: an Astro hero with a fallback</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	</head>
+	<body>
+		<header class="hero">
+			<!-- The still is the page's picture until the scene's first frame is ready, and stays if it never is. -->
+			<img class="hero__still" src={still.src} width={still.width} height={still.height} alt="" />
+			<canvas class="hero__scene" aria-hidden="true"></canvas>
+			<div class="hero__copy">
+				<h1>Night ridge</h1>
+				<p>The words carry the meaning. The scene behind them is decoration, and the page works without it.</p>
+				<button class="hero__pause" type="button" aria-pressed="false" hidden>Pause</button>
+			</div>
+		</header>
+		<script>
+			import '../scripts/hero.ts';
+		</script>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		color-scheme: dark;
+		font-family: system-ui, sans-serif;
+		background: #05070d;
+		color: #e8ecf4;
+	}
+
+	body {
+		margin: 0;
+	}
+
+	/* The box is sized before anything loads, so the page never moves when the scene appears. */
+	.hero {
+		position: relative;
+		display: grid;
+		min-height: 70vh;
+		overflow: hidden;
+	}
+
+	.hero__still,
+	.hero__scene {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero__scene {
+		opacity: 0;
+		transition: opacity 600ms ease;
+	}
+
+	.hero[data-glyphz='ready'] .hero__scene {
+		opacity: 1;
+	}
+
+	.hero[data-glyphz='ready'] .hero__still {
+		visibility: hidden;
+	}
+
+	.hero__copy {
+		position: relative;
+		align-self: end;
+		max-width: 36rem;
+		padding: 2rem;
+		background: linear-gradient(transparent, rgb(5 7 13 / 85%));
+	}
+
+	.hero__pause {
+		padding: 0.5rem 1rem;
+		font: inherit;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero__scene {
+			transition: none;
+		}
+	}
+</style>

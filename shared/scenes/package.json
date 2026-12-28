@@ -1,0 +1,12 @@
+{
+  "name": "@glyphz-examples/scenes",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The reference scenes the examples run: original CC0-1.0 test data, with a pre-rendered still of each.",
+  "license": "CC0-1.0",
+  "type": "module",
+  "exports": {
+    "./*.json": "./*.json",
+    "./stills/*.png": "./stills/*.png"
+  }
+}

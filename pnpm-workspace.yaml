@@ -1,0 +1,29 @@
+packages:
+  - examples/*
+  - shared/*
+
+# The engine comes from npm. Only its shared lint configuration, @glyphz/eslint, is not published, so it is a
+# packed tarball in vendor/glyphz/ (see the README there).
+overrides:
+  "@glyphz/eslint": "file:./vendor/glyphz/glyphz-eslint-0.0.0.tgz"
+  # GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4: css-what before 8.1.0, reached only through
+  # svgo in Astro's build. css-select 6 asks for css-what 7; svgo's selector handling works on 8.1.0. Drop this once Astro's svgo
+  # depends on css-select 7.
+  css-what: ">=8.1.0 <9"
+  # Six advisories in domutils before 4.1.0 (among them GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr), reached the same way.
+  # The website builds with this version too.
+  domutils: "4.1.2"
+
+# Supply-chain policy, as in the engine: a registry version must be at least 7 days old. The vendored
+# tarball is a local file, so the quarantine never applies to it.
+minimumReleaseAge: 10080
+# Our own packages are published from the engine repository, so the quarantine does not apply to them.
+minimumReleaseAgeExclude:
+  - "@glyphz/*"
+
+# Accepted advisories, as in the engine (its SECURITY.md has the reasoning). KaTeX arrives only through
+# markdownlint-cli2's math extension, a development tool; this repository renders no math, and the
+# affected code never runs. Re-check when markdownlint-cli2 moves to katex 0.18.2 or later.
+audit:
+  ignore:
+    - GHSA-238p-pmpm-9mq7

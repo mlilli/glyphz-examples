@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>GlyphZ: the smallest page</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/src/styles.css" />
+	</head>
+	<body>
+		<main>
+			<h1>Night ridge</h1>
+			<p>A GlyphZ scene drawn in a module worker, with a pause button.</p>
+			<div class="stage">
+				<canvas id="scene" aria-hidden="true"></canvas>
+			</div>
+			<button id="pause" type="button" aria-pressed="false">Pause</button>
+			<p id="status" role="status"></p>
+		</main>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

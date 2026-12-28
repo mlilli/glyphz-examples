@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>GlyphZ: seven presentations</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="/src/styles.css" />
+	</head>
+	<body>
+		<main>
+			<h1>Seven presentations</h1>
+			<p>
+				One scene, redrawn live in each of GlyphZ's presentations with
+				<code>setRendering</code>
+				.
+			</p>
+			<div class="stage stage--card">
+				<canvas id="scene" aria-hidden="true"></canvas>
+			</div>
+			<fieldset id="presentations" disabled>
+				<legend>Presentation</legend>
+			</fieldset>
+			<p id="status" role="status"></p>
+		</main>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>
